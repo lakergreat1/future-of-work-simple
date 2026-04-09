@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Future of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a0e1a;
+  --navy-mid: #111827;
+  --navy-light: #1a2234;
+  --gold: #d4a853;
+  --gold-dim: #a07d3a;
+  --gold-glow: #f0c96e;
+  --ice: #e8edf5;
+  --ice-dim: #8899b3;
+  --teal: #4ecdc4;
+  --red-dim: #c45c5c;
+  --green-dim: #5cc45c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--navy); }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ice);
+  background: var(--navy);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Animations */
+.reveal {
+  opacity: 1; transform: translateY(0);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js-ready .reveal { opacity: 0; transform: translateY(40px); }
+.js-ready .reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(20px); background: rgba(10, 14, 26, 0.7);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.08); transition: all 0.3s;
+}
+nav.scrolled { padding: 0.75rem 2rem; background: rgba(10, 14, 26, 0.92); }
+.nav-logo {
+  font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem;
+  letter-spacing: 0.08em; color: var(--gold); text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--ice-dim); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* Hero */
+.hero {
+  position: relative; min-height: 100vh; display: flex; align-items: center;
+  justify-content: center; overflow: hidden;
+}
+.hero-gradient {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212, 168, 83, 0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 50% at 20% 80%, rgba(78, 205, 196, 0.04) 0%, transparent 60%),
+              var(--navy);
+}
+/* Subtle grid pattern */
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.03;
+  background-image:
+    linear-gradient(rgba(212,168,83,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,168,83,0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 0 2rem;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--ice) 0%, var(--gold-glow) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem); color: var(--ice-dim); max-width: 640px;
+  margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.8;
+}
+.hero-scroll {
+  display: inline-block; width: 30px; height: 50px;
+  border: 2px solid rgba(212, 168, 83, 0.4); border-radius: 15px;
+  position: relative; cursor: pointer;
+}
+.hero-scroll::after {
+  content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 10px; background: var(--gold); border-radius: 2px;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  50% { transform: translateX(-50%) translateY(12px); opacity: 0.3; }
+}
+
+/* Sections */
+section { padding: 8rem 2rem; position: relative; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-number {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 1rem;
+}
+.section-subtitle {
+  font-size: 1.15rem; color: var(--ice-dim); font-weight: 300;
+  max-width: 700px; margin-bottom: 3.5rem; line-height: 1.7;
+}
+
+/* Section 1: Assistant */
+#assistant { background: var(--navy); }
+.assistant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.assistant-card {
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+  border: 1px solid rgba(212, 168, 83, 0.1); border-radius: 16px; padding: 2.5rem;
+  transition: border-color 0.4s, transform 0.4s;
+}
+.assistant-card:hover { border-color: rgba(212, 168, 83, 0.3); transform: translateY(-4px); }
+.card-icon { font-size: 2rem; margin-bottom: 1rem; }
+.card-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.4rem; margin-bottom: 0.75rem; }
+.card-text { color: var(--ice-dim); font-size: 0.95rem; line-height: 1.7; font-weight: 300; }
+.card-list { list-style: none; margin-top: 1rem; }
+.card-list li {
+  padding: 0.4rem 0; font-size: 0.9rem; color: var(--ice-dim); font-weight: 300;
+  display: flex; align-items: flex-start; gap: 0.6rem;
+}
+.card-list li::before { content: '→'; color: var(--gold); font-weight: 600; flex-shrink: 0; }
+.assistant-note {
+  margin-top: 3rem; padding: 2rem 2.5rem; border-left: 3px solid var(--gold);
+  background: rgba(212, 168, 83, 0.04); border-radius: 0 12px 12px 0;
+}
+.assistant-note p { font-size: 1.05rem; color: var(--ice); font-weight: 400; line-height: 1.7; }
+.note-highlight { color: var(--gold); font-weight: 600; }
+
+/* Section 2: SOP Map */
+#sop { background: var(--navy-mid); overflow: hidden; }
+
+/* CSS-only chaos-to-clarity visual */
+.visual-chaos-clarity {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem; align-items: center;
+  margin: 0 auto 3.5rem; max-width: 900px; padding: 3rem;
+  background: var(--navy); border: 1px solid rgba(212, 168, 83, 0.1); border-radius: 16px;
+}
+.chaos-side, .clarity-side { padding: 2rem; text-align: center; }
+.chaos-side {
+  position: relative;
+}
+.chaos-lines {
+  display: flex; flex-direction: column; gap: 6px; padding: 1.5rem;
+}
+.chaos-line {
+  height: 3px; border-radius: 2px; opacity: 0.5;
+}
+.chaos-line:nth-child(1) { width: 80%; background: #c45c5c; transform: rotate(-2deg); margin-left: 10%; }
+.chaos-line:nth-child(2) { width: 60%; background: #8899b3; transform: rotate(1.5deg); margin-left: 25%; }
+.chaos-line:nth-child(3) { width: 90%; background: #c45c5c; transform: rotate(-1deg); margin-left: 0; }
+.chaos-line:nth-child(4) { width: 45%; background: #8899b3; transform: rotate(3deg); margin-left: 30%; }
+.chaos-line:nth-child(5) { width: 70%; background: #c45c5c; transform: rotate(-2.5deg); margin-left: 15%; }
+.chaos-line:nth-child(6) { width: 55%; background: #8899b3; transform: rotate(1deg); margin-left: 5%; }
+.chaos-label, .clarity-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+  letter-spacing: 0.2em; text-transform: uppercase; margin-top: 1rem;
+}
+.chaos-label { color: var(--red-dim); }
+.clarity-label { color: var(--teal); }
+.arrow-middle {
+  font-size: 2rem; color: var(--gold); display: flex; flex-direction: column;
+  align-items: center; gap: 0.5rem;
+}
+.arrow-middle span {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dim);
+}
+.clarity-lines {
+  display: flex; flex-direction: column; gap: 8px; padding: 1.5rem;
+}
+.clarity-line {
+  height: 3px; border-radius: 2px; background: var(--teal); opacity: 0.6;
+}
+.clarity-line:nth-child(1) { width: 100%; }
+.clarity-line:nth-child(2) { width: 100%; }
+.clarity-line:nth-child(3) { width: 100%; }
+.clarity-line:nth-child(4) { width: 100%; }
+.clarity-line:nth-child(5) { width: 100%; }
+.clarity-line:nth-child(6) { width: 100%; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3.5rem; }
+.stat-card { text-align: center; padding: 2rem; }
+.stat-number {
+  font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900;
+  color: var(--gold); line-height: 1; margin-bottom: 0.5rem;
+}
+.stat-label {
+  font-size: 0.85rem; color: var(--ice-dim); letter-spacing: 0.05em;
+  text-transform: uppercase; font-weight: 500;
+}
+.sop-breakdown {
+  background: var(--navy); border: 1px solid rgba(212, 168, 83, 0.12);
+  border-radius: 16px; padding: 3rem;
+}
+.sop-breakdown h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 2rem; }
+.sop-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+.sop-step {
+  padding: 1.5rem; border: 1px solid rgba(212, 168, 83, 0.08); border-radius: 12px;
+  text-align: center; transition: border-color 0.3s, background 0.3s;
+}
+.sop-step:hover { border-color: rgba(212, 168, 83, 0.25); background: rgba(212, 168, 83, 0.03); }
+.step-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--gold-dim);
+  letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.step-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
+.step-desc { font-size: 0.82rem; color: var(--ice-dim); font-weight: 300; line-height: 1.5; }
+
+/* Section 3: Procurement */
+#procurement { background: var(--navy); position: relative; }
+.compare-grid {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem; align-items: stretch;
+}
+.compare-col { padding: 2.5rem; border-radius: 16px; display: flex; flex-direction: column; }
+.compare-old {
+  background: linear-gradient(135deg, rgba(196, 92, 92, 0.08) 0%, rgba(196, 92, 92, 0.02) 100%);
+  border: 1px solid rgba(196, 92, 92, 0.15);
+}
+.compare-new {
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.08) 0%, rgba(212, 168, 83, 0.05) 100%);
+  border: 1px solid rgba(78, 205, 196, 0.15);
+}
+.compare-divider {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold-dim);
+  writing-mode: vertical-lr; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 300;
+}
+.compare-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.25em;
+  text-transform: uppercase; margin-bottom: 1.5rem; font-weight: 500;
+}
+.compare-old .compare-label { color: var(--red-dim); }
+.compare-new .compare-label { color: var(--teal); }
+.compare-col h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+.compare-list { list-style: none; flex: 1; }
+.compare-list li {
+  padding: 0.6rem 0; font-size: 0.92rem; color: var(--ice-dim); font-weight: 300;
+  display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5;
+}
+.compare-old .compare-list li::before { content: '✕'; color: var(--red-dim); font-weight: 700; flex-shrink: 0; }
+.compare-new .compare-list li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+.quote-block {
+  margin-top: 3.5rem; text-align: center; padding: 3rem 2rem;
+  border-top: 1px solid rgba(212, 168, 83, 0.1); border-bottom: 1px solid rgba(212, 168, 83, 0.1);
+}
+.quote-block blockquote {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 700; font-style: italic; line-height: 1.5; color: var(--gold-glow);
+}
+
+/* Section 4: Compound */
+#compound { background: var(--navy-mid); position: relative; overflow: hidden; }
+.compound-content { position: relative; z-index: 2; }
+.loop-visual { display: flex; justify-content: center; gap: 0; margin: 3rem 0; flex-wrap: wrap; }
+.loop-step { display: flex; align-items: center; gap: 0; }
+.loop-node {
+  background: var(--navy); border: 1px solid rgba(212, 168, 83, 0.2);
+  border-radius: 12px; padding: 1.25rem 1.75rem; text-align: center;
+  transition: all 0.3s; min-width: 120px;
+}
+.loop-node:hover { border-color: var(--gold); background: rgba(212, 168, 83, 0.05); transform: translateY(-2px); }
+.loop-node-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
+.loop-node-desc { font-size: 0.75rem; color: var(--ice-dim); font-weight: 300; }
+.loop-arrow { color: var(--gold-dim); font-size: 1.5rem; padding: 0 0.5rem; display: flex; align-items: center; }
+.compound-points { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+.compound-point {
+  padding: 2rem; border: 1px solid rgba(212, 168, 83, 0.08);
+  border-radius: 12px; transition: border-color 0.3s;
+}
+.compound-point:hover { border-color: rgba(212, 168, 83, 0.2); }
+.compound-point h4 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+.compound-point p { font-size: 0.9rem; color: var(--ice-dim); font-weight: 300; line-height: 1.6; }
+
+/* Closing */
+.closing {
+  padding: 10rem 2rem; text-align: center; background: var(--navy); position: relative;
+}
+.closing::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 80px; background: linear-gradient(180deg, transparent, var(--gold-dim));
+}
+.closing h2 {
+  font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.3; max-width: 700px; margin: 0 auto 1.5rem;
+}
+.closing p {
+  font-size: 1.05rem; color: var(--ice-dim); font-weight: 300;
+  max-width: 550px; margin: 0 auto; line-height: 1.7;
+}
+
+/* Footer */
+footer {
+  padding: 3rem 2rem; text-align: center;
+  border-top: 1px solid rgba(212, 168, 83, 0.08); background: var(--navy);
+}
+footer p { font-size: 0.8rem; color: var(--ice-dim); font-weight: 300; letter-spacing: 0.05em; }
+footer a { color: var(--gold-dim); text-decoration: none; transition: color 0.3s; }
+footer a:hover { color: var(--gold); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .assistant-grid { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr; gap: 1rem; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-divider { writing-mode: horizontal-tb; padding: 1rem 0; }
+  .compound-points { grid-template-columns: 1fr; }
+  .sop-steps { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  section { padding: 5rem 1.5rem; }
+  .loop-visual { flex-direction: column; align-items: center; }
+  .loop-arrow { transform: rotate(90deg); padding: 0.3rem 0; }
+  .visual-chaos-clarity { grid-template-columns: 1fr; gap: 1rem; }
+  .arrow-middle { flex-direction: row; }
+}
+@media (max-width: 600px) { .sop-steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">The Future of Work</div>
+  <ul class="nav-links">
+    <li><a href="#assistant">The Assistant</a></li>
+    <li><a href="#sop">The SOP Map</a></li>
+    <li><a href="#procurement">Procurement</a></li>
+    <li><a href="#compound">Compound</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — subtle gradient + grid instead of image -->
+<section class="hero" id="top">
+  <div class="hero-gradient"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">A framework for the next decade</div>
+    <h1 class="reveal reveal-delay-1">The Future of Work Isn't AI Replacing People.<br>It's AI Requiring Clarity.</h1>
+    <p class="reveal reveal-delay-2">Every organization will need to define exactly how it operates — process by process, step by step, with measurable outcomes. Not because it's good practice. Because AI can't help you if you haven't defined what "good" looks like.</p>
+    <a href="#assistant" class="hero-scroll reveal reveal-delay-3" aria-label="Scroll down"></a>
+  </div>
+</section>
+
+<!-- SECTION 1 -->
+<section id="assistant">
+  <div class="section-inner">
+    <div class="section-number reveal">01 — The Shift</div>
+    <h2 class="section-title reveal reveal-delay-1">Everyone Gets a Digital&nbsp;Assistant</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Not a chatbot. Not a search engine. A persistent agent that knows your context, learns your patterns, and compounds knowledge over time — across both your personal life and your work.</p>
+    <div class="assistant-grid">
+      <div class="assistant-card reveal reveal-delay-2">
+        <div class="card-icon">🏠</div>
+        <div class="card-title">Personal Life</div>
+        <p class="card-text">Your assistant manages the daily complexity of being a human.</p>
+        <ul class="card-list">
+          <li>Calendar coordination across family, friends, appointments</li>
+          <li>Research — travel, purchases, health questions — done before you ask</li>
+          <li>Financial awareness — bills, budgets, reminders</li>
+          <li>Memory that doesn't forget — birthdays, preferences, commitments</li>
+          <li>Communication drafts tuned to your voice</li>
+        </ul>
+      </div>
+      <div class="assistant-card reveal reveal-delay-3">
+        <div class="card-icon">🏢</div>
+        <div class="card-title">Work Environment</div>
+        <p class="card-text">The same agent, now operating within your organization's defined processes.</p>
+        <ul class="card-list">
+          <li>Email triage — priority, categorization, draft responses</li>
+          <li>Meeting prep — agenda, context, prior decisions surfaced</li>
+          <li>Process execution — follow the SOP, flag deviations, measure output</li>
+          <li>Reporting — automated, on-schedule, metrics-driven</li>
+          <li>Institutional knowledge that doesn't walk out the door</li>
+        </ul>
+      </div>
+    </div>
+    <div class="assistant-note reveal reveal-delay-4">
+      <p>This isn't a product pitch. It's an inevitability. The question isn't <em>whether</em> every knowledge worker gets a digital assistant — it's whether your organization is <span class="note-highlight">structured enough for one to be useful</span>. An assistant without defined processes is just a fancy search engine. An assistant <em>with</em> defined processes is an operational force multiplier.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: SOP MAP — CSS-only visual instead of image -->
+<section id="sop">
+  <div class="section-inner">
+    <div class="section-number reveal">02 — The Foundation</div>
+    <h2 class="section-title reveal reveal-delay-1">The SOP Map Becomes the Operating System</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Before AI can help, before vendors can prove value, before you can measure improvement — you need to define exactly how your organization operates. Step by step. Measurable. Verifiable.</p>
+
+    <div class="visual-chaos-clarity reveal reveal-delay-2">
+      <div class="chaos-side">
+        <div class="chaos-lines">
+          <div class="chaos-line"></div>
+          <div class="chaos-line"></div>
+          <div class="chaos-line"></div>
+          <div class="chaos-line"></div>
+          <div class="chaos-line"></div>
+          <div class="chaos-line"></div>
+        </div>
+        <div class="chaos-label">Today: Chaos</div>
+      </div>
+      <div class="arrow-middle">
+        <span>SOP Map</span>
+        →
+      </div>
+      <div class="clarity-side">
+        <div class="clarity-lines">
+          <div class="clarity-line"></div>
+          <div class="clarity-line"></div>
+          <div class="clarity-line"></div>
+          <div class="clarity-line"></div>
+          <div class="clarity-line"></div>
+          <div class="clarity-line"></div>
+        </div>
+        <div class="clarity-label">Tomorrow: Clarity</div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-number">$50T</div>
+        <div class="stat-label">Spent annually on global knowledge work</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-number">~0%</div>
+        <div class="stat-label">Visibility into what's actually happening</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Variance between people doing the same job</div>
+      </div>
+    </div>
+
+    <div class="sop-breakdown reveal">
+      <h3>What Every Process Needs</h3>
+      <div class="sop-steps">
+        <div class="sop-step reveal reveal-delay-1">
+          <div class="step-num">Step 01</div>
+          <div class="step-title">Owner</div>
+          <div class="step-desc">Who is responsible for this process?</div>
+        </div>
+        <div class="sop-step reveal reveal-delay-1">
+          <div class="step-num">Step 02</div>
+          <div class="step-title">Procedure</div>
+          <div class="step-desc">Exactly what happens, in what order, by whom</div>
+        </div>
+        <div class="sop-step reveal reveal-delay-2">
+          <div class="step-num">Step 03</div>
+          <div class="step-title">Inputs & Outputs</div>
+          <div class="step-desc">What goes in, what comes out</div>
+        </div>
+        <div class="sop-step reveal reveal-delay-2">
+          <div class="step-num">Step 04</div>
+          <div class="step-title">Metrics</div>
+          <div class="step-desc">Time, cost, error rate, throughput</div>
+        </div>
+        <div class="sop-step reveal reveal-delay-3">
+          <div class="step-num">Step 05</div>
+          <div class="step-title">Verification</div>
+          <div class="step-desc">Discrete yes/no criteria — was this done right?</div>
+        </div>
+        <div class="sop-step reveal reveal-delay-3">
+          <div class="step-num">Step 06</div>
+          <div class="step-title">Current vs. Ideal</div>
+          <div class="step-desc">Where are we now? Where should we be?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: PROCUREMENT — no image -->
+<section id="procurement">
+  <div class="section-inner">
+    <div class="section-number reveal">03 — The New Sales</div>
+    <h2 class="section-title reveal reveal-delay-1">The Death of the Steak&nbsp;Dinner</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Once every organization has a defined SOP map with measurable metrics, the entire sales and procurement model inverts. Vendors don't persuade. They prove fit.</p>
+
+    <div class="compare-grid reveal">
+      <div class="compare-col compare-old">
+        <div class="compare-label">The Old Way</div>
+        <h3>Persuasion</h3>
+        <ul class="compare-list">
+          <li>Vendor takes you to dinner</li>
+          <li>"We're industry leaders" — no proof</li>
+          <li>Glossy slide decks with stock photos</li>
+          <li>18-month implementations that drift from the promise</li>
+          <li>Success measured by vibes, not metrics</li>
+          <li>Reference calls to cherry-picked clients</li>
+          <li>Relationship-driven — who you know, not what you need</li>
+        </ul>
+      </div>
+      <div class="compare-divider">vs</div>
+      <div class="compare-col compare-new">
+        <div class="compare-label">The New Way</div>
+        <h3>Verification</h3>
+        <ul class="compare-list">
+          <li>Vendor maps their solution to your SOPs</li>
+          <li>"Here's where we improve your process" — with data</li>
+          <li>Side-by-side: your current metrics vs. projected metrics</li>
+          <li>Implementation scoped to specific process improvements</li>
+          <li>Success defined before the contract is signed</li>
+          <li>Measurable ROI: time saved, error rate reduced, cost per unit</li>
+          <li>Fit-driven — does this solve a defined problem?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <blockquote>"Don't tell me you're better. Show me where, by how much, and at what cost."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: COMPOUND — no image -->
+<section id="compound">
+  <div class="section-inner compound-content">
+    <div class="section-number reveal">04 — The Flywheel</div>
+    <h2 class="section-title reveal reveal-delay-1">The Compound Effect</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Once the foundation is set — defined processes, digital assistants, metric-based procurement — every cycle makes the next one better. This isn't a one-time project. It's an operating model.</p>
+
+    <div class="loop-visual reveal">
+      <div class="loop-step">
+        <div class="loop-node"><div class="loop-node-title">Define</div><div class="loop-node-desc">Map the process</div></div>
+        <div class="loop-arrow">→</div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-node"><div class="loop-node-title">Measure</div><div class="loop-node-desc">Capture metrics</div></div>
+        <div class="loop-arrow">→</div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-node"><div class="loop-node-title">Execute</div><div class="loop-node-desc">AI + human</div></div>
+        <div class="loop-arrow">→</div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-node"><div class="loop-node-title">Verify</div><div class="loop-node-desc">Did it work?</div></div>
+        <div class="loop-arrow">→</div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-node"><div class="loop-node-title">Compound</div><div class="loop-node-desc">Learn & improve</div></div>
+      </div>
+    </div>
+
+    <div class="compound-points">
+      <div class="compound-point reveal reveal-delay-1">
+        <h4>Every Vendor Interaction Produces Data</h4>
+        <p>When a vendor maps their solution to your SOPs, you learn something — whether you buy or not. Your process understanding deepens with every evaluation.</p>
+      </div>
+      <div class="compound-point reveal reveal-delay-2">
+        <h4>Every Process Improvement Compounds</h4>
+        <p>A 15% improvement in incident reporting time doesn't just save hours. It frees capacity for the next improvement. Gains stack.</p>
+      </div>
+      <div class="compound-point reveal reveal-delay-3">
+        <h4>Your Assistant Gets Smarter</h4>
+        <p>Every interaction, every correction, every new SOP — the digital assistant absorbs it. Institutional knowledge stops leaving when people retire. It accumulates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <h2 class="reveal">This Isn't Science Fiction.<br>This Is What Happens When You Finally Write Down How Your Organization Works.</h2>
+  <p class="reveal reveal-delay-1">The organizations that win the next decade won't be the ones with the best AI. They'll be the ones that did the hard work of defining their processes first. Everything else builds on that foundation.</p>
+</section>
+
+<footer>
+  <p>Concepts informed by <a href="https://www.youtube.com/@DanielMiessler" target="_blank" rel="noopener">Daniel Miessler</a> / Unsupervised Learning &nbsp;·&nbsp; Framework applied by Michael Chyril</p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js-ready');
+const revealElements = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealElements.forEach(el => observer.observe(el));
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+const statNumbers = document.querySelectorAll('.stat-number');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'scale(1)'; }
+  });
+}, { threshold: 0.5 });
+statNumbers.forEach(el => {
+  el.style.opacity = '0'; el.style.transform = 'scale(0.8)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  statObserver.observe(el);
+});
+</script>
+</body>
+</html>
